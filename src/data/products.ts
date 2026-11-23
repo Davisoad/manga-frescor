@@ -1,0 +1,357 @@
+import type { Product } from "@/types/catalog";
+
+const image = {
+  shake: "/products/catalog/impulso_protein_23977888.png",
+  greenJuice: "/products/catalog/suco_verde_ce719211.png",
+  redJuice: "/products/catalog/impulso_rubi_8648ea1a.png",
+  orangeJuice: "/products/catalog/impulso_laranja_fd4f0bf0.png",
+  juiceTrio: "/products/catalog/combo_dos_sucos_382691a5.avif",
+  tropicalJuice: "/products/catalog/suco_tropical_morango_ba9fcdfe.png",
+  fruitSalad: "/products/catalog/salada_frutas_60ca64dc.png",
+  chickenSalad: "/products/catalog/salada_completa_frango_cc5e83d6.avif",
+  comboAlmoco: "/products/catalog/combo_almoco_leve_153e4436.png",
+  bombom: "/products/catalog/bombom_tropical_f1ca838e.png",
+  comboSalada: "/products/catalog/salada_completa_frango_cc5e83d6.avif",
+  mango: "/products/catalog/manga_temperada_f5c1e741.avif",
+  cocaCola: "/products/catalog/coca_cola_zero_320d1739.avif",
+  açaíSereno: "/products/catalog/acai_sereno_400_711428b0.avif",
+  acaiEssential: "/products/catalog/acai_essencial_500_dd185153.avif",
+  acaiClassico: "/products/catalog/acai_classico_400_b1b4c7a1.avif",
+} as const;
+
+const juiceOptions = [
+  { id: "suco-verde", name: "Suco Verde Equilíbrio 500ml", priceCents: 0, included: true },
+  { id: "suco-dourado", name: "Dourado Equilíbrio 500ml", priceCents: 0, included: true },
+  { id: "suco-rubi", name: "Pulso Rubi 500ml", priceCents: 0, included: true },
+];
+
+const carbohydrateOptions = [
+  { id: "quinoa", name: "Quinoa", priceCents: 500 },
+  { id: "macarrao", name: "Macarrão", priceCents: 0 },
+];
+
+const yogurtSauceOptions = [
+  { id: "molho-iogurte-limao", name: "Molho de iogurte com limão", priceCents: 250 },
+];
+
+const saladComplementOptions = [
+  { id: "queijo-parmesao", name: "Queijo parmesão", priceCents: 350 },
+  { id: "bacon", name: "Bacon", priceCents: 350 },
+];
+
+function createSaladCustomizationGroups() {
+  return [
+    {
+      id: "carbohydrate-source",
+      label: "Fonte de carboidratos",
+      mode: "single" as const,
+      required: true,
+      minSelections: 1,
+      maxSelections: 1,
+      options: carbohydrateOptions,
+    },
+    {
+      id: "salad-sauce",
+      label: "Molhos",
+      mode: "multiple" as const,
+      maxSelections: 1,
+      options: yogurtSauceOptions,
+    },
+    {
+      id: "salad-complements",
+      label: "Complementos",
+      mode: "multiple" as const,
+      maxSelections: 2,
+      options: saladComplementOptions,
+    },
+  ];
+}
+
+const mangoPreferenceOptions = [
+  { id: "manga-madura-doce", name: "Mais madura e doce", priceCents: 0, included: true },
+  { id: "manga-verde-firme", name: "Mais verde e firme", priceCents: 0, included: true },
+];
+
+const mangoSeasoningOptions = [
+  "Sal",
+  "Pimenta-do-reino",
+  "Páprica defumada doce",
+  "Alho em pó",
+  "Pimenta chili",
+  "Páprica doce",
+  "Lemon Pepper",
+  "Pimenta caiena",
+  "Limão",
+].map((name, index) => ({
+  id: `mango-seasoning-${index + 1}`,
+  name,
+  priceCents: 0,
+  included: true,
+}));
+
+const acaiComplementOptions = [
+  { id: "pacoca", name: "Paçoca", priceCents: 0, included: true },
+  { id: "semente-girassol", name: "Semente de girassol", priceCents: 0, included: true },
+  { id: "mix-castanhas", name: "Mix de castanhas", priceCents: 800 },
+  { id: "chia", name: "Chia", priceCents: 0, included: true },
+  { id: "aveia-flocos-finos", name: "Aveia Flocos Finos", priceCents: 0, included: true },
+  { id: "granola", name: "Granola", priceCents: 0, included: true },
+  { id: "uva-passas-branca", name: "Uva Passas Branca", priceCents: 0, included: true },
+  { id: "semente-linhaca-dourada", name: "Semente de Linhaça Dourada", priceCents: 0, included: true },
+  { id: "pudim-chia", name: "Pudim de chia", priceCents: 400 },
+  { id: "creme-whey-ninho", name: "Creme de whey Ninho", priceCents: 700 },
+  { id: "leite-condensado", name: "Leite Condensado", priceCents: 250 },
+  { id: "leite-em-po", name: "Leite em pó", priceCents: 300 },
+];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "impulso-protein",
+    categoryId: "shake-protein",
+    name: "Impulso Protein Shake de Morango com Beterraba | 24g de proteína",
+    description: "Shake delicioso de morango com beterraba, preparado para quem quer unir sabor e proteína no Dia a Dia. São 24g de proteína em uma garrafa de 300ml. Perfeito para tomar logo após o treino ou para ajudar a incluir sua quantidade diária de proteína de uma forma prática e muito gostosa. Saboroso, proteico e pronto para dar aquele impulso no seu Dia!",
+    priceCents: 2290,
+    image: image.shake,
+    imageAlt: "Garrafa de shake de morango com beterraba em tom rosado.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "suco-verde-equilibrio",
+    categoryId: "juices",
+    name: "Suco Verde 500 ml Laranja, couve e Limão | Equilíbrio",
+    description: "Uma combinação refrescante de laranja, couve, pepino, limão e gengibre, com chia e linhaça. Uma escolha leve e refrescante para aqueles dias em que você quer voltar à sua rotina — especialmente depois de uma refeição mais pesada.",
+    priceCents: 2340,
+    image: image.greenJuice,
+    imageAlt: "Garrafa individual de suco verde natural.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "suco-vermelho-pulso-rubi",
+    categoryId: "juices",
+    name: "Suco Vermelho 500 ml | Beterraba, Cenoura e Laranja | Pulso Rubi",
+    description: "Beterraba, cenoura, laranja e gengibre em uma combinação refrescante e marcante. Perfeito para acompanhar a rotina, o pré-treino ou qualquer momento que peça uma bebida prática, saborosa e vibrante.",
+    priceCents: 2254,
+    image: image.redJuice,
+    imageAlt: "Garrafa individual de suco vermelho natural.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "suco-laranja-impulso-laranja",
+    categoryId: "juices",
+    name: "Suco Laranja 500 ml | Laranja, Maçã e Cenoura | Impulso Laranja",
+    description: "Uma mistura vibrante de laranja, maçã e cenoura, equilibrada pelo toque levemente picante do gengibre e finalizada com chia. Sabor frutado, refrescante e marcante, feito para acompanhar os dias que pedem mais disposição e praticidade.",
+    priceCents: 2362,
+    image: image.orangeJuice,
+    imageAlt: "Garrafa individual de suco laranja natural.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "combo-3-sucos",
+    categoryId: "juices",
+    name: "Combo dos 3 Sucos | Verde + Dourado + Rubi",
+    description: "Os três queridinhos juntos: 1 Verde Equilíbrio + 1 Dourado Equilíbrio + 1 Pulso Rubi. Uma forma prática e gostosa de ter opções diferentes para acompanhar o seu Dia.",
+    priceCents: 6166,
+    image: image.juiceTrio,
+    imageAlt: "Conjunto de garrafas de sucos nos sabores verde, laranja e rubi.",
+    availability: "available",
+    type: "combo",
+  },
+  {
+    id: "suco-tropical-morango-manga-laranja",
+    categoryId: "juices",
+    name: "Suco Tropical de Morango, Manga e Laranja 500ml",
+    description: "Uma combinação irresistível de morango, manga e laranja para deixar seu Dia mais refrescante! O sabor adocicado e tropical da manga se encontra com o toque cítrico da laranja e o delicioso sabor do morango, criando uma mistura frutada, vibrante e cheia de frescor. Perfeito para acompanhar sua refeição ou para aquele momento em que bate a vontade de tomar algo gostoso e refrescante. 500 ml de sabor e frescor para aproveitar até o último gole!",
+    priceCents: 2090,
+    image: image.tropicalJuice,
+    imageAlt: "Garrafa individual de suco tropical de morango, manga e laranja.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "salada-frutas-maracuja-granola",
+    categoryId: "fruits-fit",
+    name: "Salada de Frutas com Creme de Maracujá & Granola",
+    description: "Frutas fresquinhas e selecionadas: uva, manga, mamão e morango, combinadas em camadas com um creme de maracujá supercremoso e irresistível. Começamos com o creme de maracujá, seguido por uvas e manga, depois mais uma camada generosa de creme e granola crocante, que traz aquele toque docinho e uma crocância deliciosa a cada colherada. Para completar, mamão e uvas fresquinhas, deixando tudo ainda mais leve, suculento e refrescante. Uma combinação cremosa, docinha, crocante e tropical, perfeita para quem ama frutas e quer uma sobremesa leve, refrescante e cheia de sabor.",
+    priceCents: 2637,
+    image: image.fruitSalad,
+    imageAlt: "Copo de frutas em camadas com creme de maracujá e granola.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "salada-completa-frango",
+    categoryId: "fruits-fit",
+    name: "Salada Completa com Frango | 38g de Proteína",
+    description: "Uma refeição completa, fresca e cheia de sabor, com a fonte de carboidratos à sua escolha (macarrão ou quinoa), alface, tomate-cereja, manga, azeitona, pepino, cebola roxa, milho e 90g de frango, bem cozido, macio e levemente desfiado nos próprios pedaços, que se misturam à salada e trazem um delicioso toque caseiro. Aproximadamente 38g de proteína por porção. Acompanha nosso molho cremoso de iogurte com limão, que traz um toque refrescante e ainda mais sabor à salada.",
+    priceCents: 3200,
+    image: image.chickenSalad,
+    imageAlt: "Salada com macarrão, vegetais, manga, frango e molho cremoso de iogurte com limão.",
+    availability: "available",
+    type: "single",
+    customization: {
+      title: "Salada Completa com Frango | 38g de Proteína",
+      groups: createSaladCustomizationGroups(),
+    },
+  },
+  {
+    id: "combo-almoco-leve",
+    categoryId: "fruits-fit",
+    name: "Combo Almoço Leve | Salada Proteica + Suco 500ml",
+    description: "Uma refeição completa, fresca e cheia de sabor, com alface, tomate-cereja, manga, azeitona, pepino, cebola roxa, milho e 90g de frango, bem cozido, macio e levemente desfiado nos próprios pedaços, que se misturam à salada e trazem um delicioso toque caseiro. Com aproximadamente 38g de proteína por porção, é uma opção nutritiva, saborosa e perfeita para quem busca uma refeição equilibrada que sustenta de verdade. Acompanha nosso molho cremoso de iogurte com limão, que traz um toque refrescante e ainda mais sabor à sua salada. Para completar, escolha um dos nossos sucos naturais de 500ml e tenha uma refeição completa, fresquinha e deliciosa!",
+    priceCents: 5290,
+    image: image.comboAlmoco,
+    imageAlt: "Combo com salada completa de frango, molho cremoso e sucos naturais.",
+    availability: "available",
+    type: "combo",
+    customization: {
+      title: "Combo Almoço Leve | Salada Proteica + Suco 500ml",
+      groups: [
+        {
+          id: "lunch-sauce",
+          label: "Molhos",
+          mode: "multiple",
+          maxSelections: 1,
+          options: yogurtSauceOptions,
+        },
+        {
+          id: "juice-flavor",
+          label: "Sucos 500ml",
+          mode: "single",
+          required: true,
+          minSelections: 1,
+          maxSelections: 1,
+          options: juiceOptions,
+        },
+        {
+          id: "lunch-complements",
+          label: "Complementos",
+          mode: "multiple",
+          maxSelections: 2,
+          options: saladComplementOptions,
+        },
+      ],
+    },
+  },
+  {
+    id: "bombom-tropical-protein",
+    categoryId: "fruits-fit",
+    name: "Bombom Tropical Protein",
+    description: "Uma sobremesa completa para matar a vontade de comer um doce de um jeito delicioso e equilibrado! Começamos com uma combinação refrescante de uvas e manga, seguida de um creme branco supercremoso feito com whey protein. Depois, uma deliciosa geleia de frutas reduzida em açúcar mascavo e enriquecida com chia, trazendo sabor e uma textura especial. Para finalizar, uma irresistível ganache de chocolate meio amargo. O resultado? Uma sobremesa cremosa, docinha, levemente refrescante e cheia de sabor, que combina a leveza das frutas com a indulgência do chocolate e ainda ajuda você a incluir proteína na rotina.",
+    priceCents: 2790,
+    image: image.bombom,
+    imageAlt: "Sobremesa em camadas com uvas, manga, creme branco, geleia de frutas e ganache de chocolate.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "combo-salada-proteica-sobremesa",
+    categoryId: "fruits-fit",
+    name: "Combo Salada Proteica + Sobremesa",
+    description: "Uma combinação completa para deixar sua refeição ainda mais especial! Salada Proteica, fresca e saborosa, acompanhada do nosso Bombom Tropical Protein: uma sobremesa cremosa com uvas, manga, creme branco proteico, geleia de frutas vermelhas com chia e uma irresistível ganache de chocolate ao leite. Uma combinação deliciosa para uma refeição completa, equilibrada e cheia de sabor!",
+    priceCents: 5390,
+    image: image.comboSalada,
+    imageAlt: "Salada proteica com frango, apresentada como componente do combo com sobremesa.",
+    availability: "available",
+    type: "combo",
+    customization: {
+      title: "Combo Salada Proteica + Sobremesa",
+      groups: createSaladCustomizationGroups(),
+    },
+  },
+  {
+    id: "manga-do-momento",
+    categoryId: "mango",
+    name: "Monte a Manga do Momento",
+    description: "A manga temperada que virou o momento! Escolha seus temperos favoritos e monte a combinação do seu jeito. E para deixar ainda mais irresistível, você pode finalizar com limão. Doce, refrescante, temperada e feita na hora.",
+    priceCents: 1790,
+    image: image.mango,
+    imageAlt: "Porção de cubos de manga temperada servida em um bowl.",
+    availability: "available",
+    type: "single",
+    customization: {
+      title: "Monte a Manga do Momento",
+      groups: [
+        {
+          id: "mango-preference",
+          label: "Como você prefere sua manga?",
+          mode: "multiple",
+          maxSelections: 1,
+          options: mangoPreferenceOptions,
+        },
+        {
+          id: "mango-seasonings",
+          label: "Escolha seus temperos",
+          mode: "multiple",
+          maxSelections: 9,
+          options: mangoSeasoningOptions,
+        },
+      ],
+    },
+  },
+  {
+    id: "coca-cola-zero-200ml",
+    categoryId: "beverages",
+    name: "Coca-Cola Zero 200ml",
+    description: "",
+    priceCents: 399,
+    image: image.cocaCola,
+    imageAlt: "Garrafa de Coca-Cola Zero de 200 ml.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "acai-sereno",
+    categoryId: "acai-fresh",
+    name: "Açaí Sereno | 400 ml",
+    description: "Açaí cremoso em camadas, intercalado com banana fatiada, granola crocante e pudim de chia nutritivo e delicadamente cremoso. Finalizado com mais banana, granola e um toque de mel.",
+    priceCents: 2399,
+    image: image.açaíSereno,
+    imageAlt: "Açaí em camadas com banana, granola, pudim de chia e um toque de mel.",
+    availability: "available",
+    type: "single",
+  },
+  {
+    id: "acai-essencial",
+    categoryId: "acai-fresh",
+    name: "Açaí Essencial 500ml + 4 complementos",
+    description: "Uma combinação de açaí cremoso com ingredientes selecionados para você montar do seu jeito. Escolha seus acompanhamentos favoritos entre frutas, granola e outras opções naturais. Mais sabor, frescor e liberdade em cada colherada.",
+    priceCents: 2490,
+    image: image.acaiEssential,
+    imageAlt: "Copo de açaí cremoso pronto para receber complementos.",
+    availability: "available",
+    type: "single",
+    customization: {
+      title: "Açaí Essencial 500ml + 4 complementos",
+      groups: [
+        {
+          id: "acai-extras",
+          label: "Complementos",
+          mode: "multiple",
+          required: true,
+          minSelections: 1,
+          maxSelections: 4,
+          options: acaiComplementOptions,
+        },
+      ],
+    },
+  },
+  {
+    id: "acai-classico",
+    categoryId: "acai-fresh",
+    name: "Açaí Clássico 400ml",
+    description: "Açaí cremoso acompanhado de leite em pó, leite condensado e granola crocante. Uma combinação clássica, cremosa e cheia de sabor!",
+    priceCents: 2190,
+    image: image.acaiClassico,
+    imageAlt: "Copo de açaí cremoso em camadas e finalizado com leite em pó.",
+    availability: "available",
+    type: "single",
+  },
+];
+
+export const PRODUCT_BY_ID = Object.fromEntries(
+  PRODUCTS.map((product) => [product.id, product]),
+) as Record<string, Product>;
