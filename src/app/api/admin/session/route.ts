@@ -15,6 +15,7 @@ import {
 } from "@/lib/reviews/security";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 const noStore = { "Cache-Control": "no-store" };
 
 export async function GET(request: NextRequest) {

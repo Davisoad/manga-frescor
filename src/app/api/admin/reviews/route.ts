@@ -4,6 +4,7 @@ import { ensureReviewSchema, getReviewPool } from "@/lib/reviews/db";
 import { hasAdminActionHeader, isAdminAuthenticated } from "@/lib/reviews/security";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 const noStore = { "Cache-Control": "no-store" };
 
 export async function GET(request: NextRequest) {

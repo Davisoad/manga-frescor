@@ -7,6 +7,7 @@ import { readBoundedJsonBody, RequestBodyError } from "@/lib/reviews/request-jso
 import { parseReviewSubmission } from "@/lib/reviews/validation";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const noStore = { "Cache-Control": "no-store" };
 

@@ -3,7 +3,6 @@ export type CategoryId =
   | "juices"
   | "fruits-fit"
   | "mango"
-  | "beverages"
   | "acai-fresh";
 
 export type ProductType = "single" | "combo";

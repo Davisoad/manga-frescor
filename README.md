@@ -4,7 +4,7 @@ Cardápio comercial em português, construído com Next.js App Router, React, Ty
 
 ## Executar localmente
 
-Requer Node.js 20.9 ou superior e pnpm 11.25.0 (fixado no projeto). Para usar avaliações e moderação, o runtime também precisa receber `DATABASE_URL` e `ADMIN_PASSWORD`; configure esses valores no ambiente de execução, nunca no código, em argumentos de terminal ou em arquivos versionados. Não compartilhe nem registre os valores. O painel Manus injeta as variáveis no Preview e no contêiner publicado.
+Requer Node.js 22.x e pnpm 11.25.0 (fixados no projeto). Para usar avaliações e moderação, o runtime também precisa receber `DATABASE_URL` e `ADMIN_PASSWORD`; configure esses valores no ambiente apropriado, nunca no código, em argumentos de terminal ou em arquivos versionados. Não compartilhe nem registre os valores. `.env.example` lista apenas os nomes esperados.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -15,13 +15,14 @@ Abra `http://localhost:3000`. Verifique tipos com `pnpm typecheck` e gere a saí
 
 ## Catálogo
 
-- Os 16 produtos, na sequência categoria → título → descrição → preço, com fotos e disponibilidade: `src/data/products.ts`.
+- Os 12 produtos, na sequência categoria → título → descrição → preço, com fotos e disponibilidade: `src/data/products.ts`.
+- A identidade tipográfica combina Playfair Display em títulos editoriais, Montserrat na interface e Allura como assinatura pontual; as fontes são servidas localmente pelo Next.js.
 - Descrições longas aparecem resumidas nos cards e podem ser expandidas pelo controle acessível “Ler descrição completa”.
 - Categorias: `src/data/categories.ts`.
 - WhatsApp, Instagram, área atendida, taxa de entrega e desconto: `src/data/settings.ts`.
 - Valores usam centavos inteiros (`2290` representa `R$ 22,90`).
 - Adicionais com preço explícito são cadastrados em centavos e somados ao valor unitário. Somente opções com `included: true` são mostradas como “Incluído”; uma escolha separada com `priceCents: 0` continua selecionável e mostra `R$ 0,00`, sem ser pré-incluída nem alterar o total. Se um preço ainda não tiver sido informado, mantenha `priceCents: null`: ele será marcado como “Valor a confirmar” e não entrará no total.
-- Os cinco produtos com grupos e limites de seleção são configurados em `src/data/products.ts`; todos os 16 permitem a observação opcional (até 300 caracteres), persistida por linha do carrinho e enviada no WhatsApp.
+- Os dois produtos com grupos e limites de seleção são configurados em `src/data/products.ts`; todos os 12 permitem a observação opcional (até 300 caracteres), persistida por linha do carrinho e enviada no WhatsApp.
 - `deliveryFeeCents` e `discountCents` começam sem valor definido. Não atribua taxa, desconto ou preço de adicional sem confirmação comercial.
 - A Salada de Frutas está atualmente disponível para compra. A disponibilidade de cada item é controlada pelo campo `availability` em `src/data/products.ts`.
 
@@ -31,9 +32,9 @@ A seção pública `#avaliacoes` recebe nome (até 60 caracteres), nota de 1 a 5
 
 A proprietária acessa `/avaliacoes/moderar`, entra com a senha definida no segredo seguro `ADMIN_PASSWORD` (mínimo recomendado: 16 caracteres) e pode aprovar ou rejeitar avaliações. A senha não fica no banco nem no repositório. A sessão de administração usa cookie protegido e expira após oito horas; o painel consulta o TTL restante e limpa o estado autenticado quando ele vence. Não há renovação automática. APIs administrativas exigem sessão válida; `robots.txt` desestimula indexação, mas a segurança é feita pela autenticação do servidor.
 
-Os registros ficam no MySQL gerenciado em tabelas `mangaef_reviews` e `mangaef_admin_sessions`; criação do schema é idempotente e não apaga registros existentes. O banco do Preview é compartilhado com a versão publicada: avaliações reais enviadas pelo formulário são gravações reais, então não use envios fictícios para testar. A listagem pública retorna apenas avaliações aprovadas.
+Os registros ficam no MySQL gerenciado em tabelas `mangaef_reviews` e `mangaef_admin_sessions`; criação do schema é idempotente e não apaga registros existentes. A conta da aplicação precisa criar essas tabelas e consultar/inserir/atualizar/excluir seus registros. Em Vercel Preview, configure uma instância de banco separada da produção; avaliações de teste nunca devem gravar no banco de produção. A listagem pública retorna apenas avaliações aprovadas.
 
-O formulário usa honeypot e limites globais por processo: 60 envios/hora, 12 tentativas de login/15 minutos e 3.600 leituras/minuto. Como o contrato do proxy não permite validar com segurança os cabeçalhos IP encaminhados, o limitador não confia neles nem armazena IPs; o limite é compartilhado pelas pessoas que atingirem a mesma instância.
+O formulário usa honeypot e limites em memória por processo: 60 envios/hora, 12 tentativas de login/15 minutos e 3.600 leituras/minuto. Como o contrato do proxy não permite validar com segurança os cabeçalhos IP encaminhados, o limitador não confia neles nem armazena IPs. Em deployments serverless, cada instância tem contadores próprios; esses limites não substituem rate limiting na borda.
 
 ## Segurança operacional
 
@@ -43,7 +44,9 @@ A conexão MySQL exige TLS com certificado e identidade do servidor verificados.
 
 As páginas usam CSP com nonce aleatório por resposta, cabeçalhos `nosniff`, política de referrer e permissões restritas. `img-src` aceita somente imagens locais, `data:` e `blob:`. HSTS é enviado no runtime de produção e a página é bloqueada contra incorporação por `frame-ancestors 'none'` e `X-Frame-Options: DENY`.
 
-O rate limit atual é compartilhado por processo e não distingue visitantes. Cabeçalhos IP encaminhados não são usados porque o proxy não oferece aqui um contrato verificável. Para tráfego alto, configure proteção por origem na borda/WAF ou um desafio anti-automação opcional; não confie diretamente em `X-Forwarded-For` e não exponha IPs de clientes em logs ou no banco.
+O rate limit da aplicação é por processo e não distingue visitantes. Cabeçalhos IP encaminhados não são usados porque o proxy não oferece aqui um contrato verificável. Não confie diretamente em `X-Forwarded-For` nem exponha IPs de clientes em logs ou no banco.
+
+Na Vercel, antes do tráfego de produção, configure no painel uma regra de Firewall para `Request Path` igual a `/api/admin/session` E `Method` igual a `POST`. Use `Rate Limit`, janela fixa de 10 minutos, limite inicial de 8 requisições e as chaves de origem `IP` e `JA4 Digest`, com ação `Too Many Requests (429)`. A regra é específica para tentativas de login; os limites em memória continuam apenas como defesa complementar. Os contadores do Firewall são por região, não globais entre regiões. É possível observar a regra primeiro com ação `Log`, mas publique-a com ação `429` antes de produção. Escolha também uma região de Functions próxima ao banco de dados para reduzir latência e evite que a soma dos pools (até cinco conexões por instância) exceda o limite do MySQL.
 
 O relatório da revisão, as verificações executadas e os riscos residuais estão em [SECURITY.md](SECURITY.md).
 
@@ -55,12 +58,13 @@ Este projeto requer o runtime Next.js server-side. APIs, painel de moderação e
 
 1. Importar o repositório na Vercel.
 2. Manter o framework Next.js detectado automaticamente.
-3. Configurar `DATABASE_URL` no ambiente Production e, se desejar usar Preview, no ambiente correspondente.
-4. Configurar uma `ADMIN_PASSWORD` forte, com pelo menos 16 caracteres.
-5. Configurar `NEXT_PUBLIC_SITE_URL` com o domínio público definitivo, por exemplo `https://www.mangaefrescor.com.br`, sem barra final.
-6. Executar o deploy após confirmar que o banco aceita conexões públicas/TLS da Vercel.
+3. Configurar `DATABASE_URL` e `ADMIN_PASSWORD` em Production. Para Preview, use outro banco e outra senha; nunca reutilize os segredos de produção.
+4. Usar em `ADMIN_PASSWORD` uma senha aleatória de alta entropia com pelo menos 16 caracteres.
+5. Configurar `NEXT_PUBLIC_SITE_URL` somente em Production com o domínio público definitivo, por exemplo `https://www.mangaefrescor.com.br`, sem barra final.
+6. Criar e publicar a regra de rate limiting do Vercel Firewall descrita em Segurança operacional.
+7. Executar o deploy após confirmar que o banco aceita conexões públicas/TLS da Vercel.
 
-Os valores devem ser definidos no painel Environment Variables da Vercel. Não use `.env.local`, nem coloque o DSN ou a senha no repositório. `NEXT_PUBLIC_SITE_URL` é usado pelo build para canonical, Open Graph e sitemap.
+Os valores devem ser definidos no painel Environment Variables da Vercel, nos ambientes apropriados. Não use `.env.local`, nem coloque o DSN ou a senha no repositório. `NEXT_PUBLIC_SITE_URL` é usado pelo build de produção para canonical, Open Graph e sitemap. Em Preview, `robots.txt` desautoriza indexação.
 
 Como o banco pode estar fora da rede da Vercel, confirme com o provedor MySQL:
 
@@ -74,4 +78,4 @@ O `Dockerfile` permanece como opção para hospedagem em contêiner, mas não é
 
 ## Canais e rotas
 
-A rota pública principal é `/`. O catálogo contém somente 16 produtos organizados em seis categorias na ordem indicada no TXT comercial mais recente. O estado do carrinho persiste em `localStorage`; a finalização monta uma mensagem com linhas, quantidades, escolhas, subtotais e total e abre o WhatsApp oficial. Nenhum pagamento ou aceite automático é simulado.
+A rota pública principal é `/`. O catálogo contém somente 12 produtos organizados em cinco categorias na ordem indicada no TXT comercial mais recente. O estado do carrinho persiste em `localStorage`; a finalização monta uma mensagem com linhas, quantidades, escolhas, subtotais e total e abre o WhatsApp oficial. Nenhum pagamento ou aceite automático é simulado.

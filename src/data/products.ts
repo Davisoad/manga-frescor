@@ -8,64 +8,12 @@ const image = {
   juiceTrio: "/products/catalog/combo_dos_sucos_382691a5.avif",
   tropicalJuice: "/products/catalog/suco_tropical_morango_ba9fcdfe.png",
   fruitSalad: "/products/catalog/salada_frutas_60ca64dc.png",
-  chickenSalad: "/products/catalog/salada_completa_frango_cc5e83d6.avif",
-  comboAlmoco: "/products/catalog/combo_almoco_leve_153e4436.png",
   bombom: "/products/catalog/bombom_tropical_f1ca838e.png",
-  comboSalada: "/products/catalog/salada_completa_frango_cc5e83d6.avif",
   mango: "/products/catalog/manga_temperada_f5c1e741.avif",
-  cocaCola: "/products/catalog/coca_cola_zero_320d1739.avif",
   açaíSereno: "/products/catalog/acai_sereno_400_711428b0.avif",
   acaiEssential: "/products/catalog/acai_essencial_500_dd185153.avif",
   acaiClassico: "/products/catalog/acai_classico_400_b1b4c7a1.avif",
 } as const;
-
-const juiceOptions = [
-  { id: "suco-verde", name: "Suco Verde Equilíbrio 500ml", priceCents: 0, included: true },
-  { id: "suco-dourado", name: "Dourado Equilíbrio 500ml", priceCents: 0, included: true },
-  { id: "suco-rubi", name: "Pulso Rubi 500ml", priceCents: 0, included: true },
-];
-
-const carbohydrateOptions = [
-  { id: "quinoa", name: "Quinoa", priceCents: 500 },
-  { id: "macarrao", name: "Macarrão", priceCents: 0 },
-];
-
-const yogurtSauceOptions = [
-  { id: "molho-iogurte-limao", name: "Molho de iogurte com limão", priceCents: 250 },
-];
-
-const saladComplementOptions = [
-  { id: "queijo-parmesao", name: "Queijo parmesão", priceCents: 350 },
-  { id: "bacon", name: "Bacon", priceCents: 350 },
-];
-
-function createSaladCustomizationGroups() {
-  return [
-    {
-      id: "carbohydrate-source",
-      label: "Fonte de carboidratos",
-      mode: "single" as const,
-      required: true,
-      minSelections: 1,
-      maxSelections: 1,
-      options: carbohydrateOptions,
-    },
-    {
-      id: "salad-sauce",
-      label: "Molhos",
-      mode: "multiple" as const,
-      maxSelections: 1,
-      options: yogurtSauceOptions,
-    },
-    {
-      id: "salad-complements",
-      label: "Complementos",
-      mode: "multiple" as const,
-      maxSelections: 2,
-      options: saladComplementOptions,
-    },
-  ];
-}
 
 const mangoPreferenceOptions = [
   { id: "manga-madura-doce", name: "Mais madura e doce", priceCents: 0, included: true },
@@ -183,60 +131,6 @@ export const PRODUCTS: Product[] = [
     type: "single",
   },
   {
-    id: "salada-completa-frango",
-    categoryId: "fruits-fit",
-    name: "Salada Completa com Frango | 38g de Proteína",
-    description: "Uma refeição completa, fresca e cheia de sabor, com a fonte de carboidratos à sua escolha (macarrão ou quinoa), alface, tomate-cereja, manga, azeitona, pepino, cebola roxa, milho e 90g de frango, bem cozido, macio e levemente desfiado nos próprios pedaços, que se misturam à salada e trazem um delicioso toque caseiro. Aproximadamente 38g de proteína por porção. Acompanha nosso molho cremoso de iogurte com limão, que traz um toque refrescante e ainda mais sabor à salada.",
-    priceCents: 3200,
-    image: image.chickenSalad,
-    imageAlt: "Salada com macarrão, vegetais, manga, frango e molho cremoso de iogurte com limão.",
-    availability: "available",
-    type: "single",
-    customization: {
-      title: "Salada Completa com Frango | 38g de Proteína",
-      groups: createSaladCustomizationGroups(),
-    },
-  },
-  {
-    id: "combo-almoco-leve",
-    categoryId: "fruits-fit",
-    name: "Combo Almoço Leve | Salada Proteica + Suco 500ml",
-    description: "Uma refeição completa, fresca e cheia de sabor, com alface, tomate-cereja, manga, azeitona, pepino, cebola roxa, milho e 90g de frango, bem cozido, macio e levemente desfiado nos próprios pedaços, que se misturam à salada e trazem um delicioso toque caseiro. Com aproximadamente 38g de proteína por porção, é uma opção nutritiva, saborosa e perfeita para quem busca uma refeição equilibrada que sustenta de verdade. Acompanha nosso molho cremoso de iogurte com limão, que traz um toque refrescante e ainda mais sabor à sua salada. Para completar, escolha um dos nossos sucos naturais de 500ml e tenha uma refeição completa, fresquinha e deliciosa!",
-    priceCents: 5290,
-    image: image.comboAlmoco,
-    imageAlt: "Combo com salada completa de frango, molho cremoso e sucos naturais.",
-    availability: "available",
-    type: "combo",
-    customization: {
-      title: "Combo Almoço Leve | Salada Proteica + Suco 500ml",
-      groups: [
-        {
-          id: "lunch-sauce",
-          label: "Molhos",
-          mode: "multiple",
-          maxSelections: 1,
-          options: yogurtSauceOptions,
-        },
-        {
-          id: "juice-flavor",
-          label: "Sucos 500ml",
-          mode: "single",
-          required: true,
-          minSelections: 1,
-          maxSelections: 1,
-          options: juiceOptions,
-        },
-        {
-          id: "lunch-complements",
-          label: "Complementos",
-          mode: "multiple",
-          maxSelections: 2,
-          options: saladComplementOptions,
-        },
-      ],
-    },
-  },
-  {
     id: "bombom-tropical-protein",
     categoryId: "fruits-fit",
     name: "Bombom Tropical Protein",
@@ -246,21 +140,6 @@ export const PRODUCTS: Product[] = [
     imageAlt: "Sobremesa em camadas com uvas, manga, creme branco, geleia de frutas e ganache de chocolate.",
     availability: "available",
     type: "single",
-  },
-  {
-    id: "combo-salada-proteica-sobremesa",
-    categoryId: "fruits-fit",
-    name: "Combo Salada Proteica + Sobremesa",
-    description: "Uma combinação completa para deixar sua refeição ainda mais especial! Salada Proteica, fresca e saborosa, acompanhada do nosso Bombom Tropical Protein: uma sobremesa cremosa com uvas, manga, creme branco proteico, geleia de frutas vermelhas com chia e uma irresistível ganache de chocolate ao leite. Uma combinação deliciosa para uma refeição completa, equilibrada e cheia de sabor!",
-    priceCents: 5390,
-    image: image.comboSalada,
-    imageAlt: "Salada proteica com frango, apresentada como componente do combo com sobremesa.",
-    availability: "available",
-    type: "combo",
-    customization: {
-      title: "Combo Salada Proteica + Sobremesa",
-      groups: createSaladCustomizationGroups(),
-    },
   },
   {
     id: "manga-do-momento",
@@ -291,17 +170,6 @@ export const PRODUCTS: Product[] = [
         },
       ],
     },
-  },
-  {
-    id: "coca-cola-zero-200ml",
-    categoryId: "beverages",
-    name: "Coca-Cola Zero 200ml",
-    description: "",
-    priceCents: 399,
-    image: image.cocaCola,
-    imageAlt: "Garrafa de Coca-Cola Zero de 200 ml.",
-    availability: "available",
-    type: "single",
   },
   {
     id: "acai-sereno",

@@ -3,9 +3,9 @@ export const SETTINGS = {
   serviceArea: "Alfenas, MG",
   businessAddress: "Rua Gabriel Moura Leite, 376B, Centro",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua%20Gabriel%20Moura%20Leite%2C%20376B%2C%20Centro%2C%20Alfenas%2C%20MG",
-  whatsappNumber: "+55 35 99865-3759",
-  whatsappDigits: "5535998653759",
-  whatsappUrl: "https://wa.me/5535998653759",
+  whatsappNumber: "+55 35 99781-2984",
+  whatsappDigits: "5535997812984",
+  whatsappUrl: "https://wa.me/5535997812984",
   instagramHandle: "@mangaefrescor.oficial",
   instagramUrl: "https://www.instagram.com/mangaefrescor.oficial/",
   /** Configure an integer cent value only when delivery pricing is confirmed. */

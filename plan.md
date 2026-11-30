@@ -20,7 +20,7 @@ Construir uma página comercial única para explorar o catálogo oficial, person
 - **Assinaturas visuais:** molduras orgânicas/recortes botânicos discretos; pequenos selos de frescor; detalhes de folha/ramo acompanhando título e seção.
 - **Interação:** poucas decisões por etapa, complementos transparentes, estado indisponível claro, feedback imediato ao adicionar, foco preservado em modais/drawer e ações grandes no mobile.
 - **Animação:** transições curtas (150–220 ms) em drawer, modal e feedback, sem animação contínua; respeitar `prefers-reduced-motion`.
-- **Tipografia:** serifada editorial para headlines (Cormorant Garamond ou alternativa segura) e sans humanista para interface (DM Sans ou alternativa), escala curta, contraste de peso e leitura confortável.
+- **Tipografia:** Playfair Display em títulos editoriais, com peso 700 e itálico para os destaques; Montserrat para interface e textos, garantindo leitura uniforme; Allura como assinatura manuscrita pontual no selo da marca. As fontes são incorporadas localmente pelo Next.js.
 - **Essência:** pausas frescas e saborosas no cotidiano, para quem quer refeições e bebidas práticas; personalidade: natural, acolhedora, apetitosa.
 - **Voz:** direta, sensorial e calorosa, sem promessas nutricionais não fornecidas. Exemplos: “Seu dia merece mais sabor e frescor.”; “Escolha seus favoritos e montamos o seu pedido.”
 - **Wordmark:** lettering “Manga & Frescor” com uma folha e um pequeno acento de manga, desenhado em SVG leve para consistência e acessibilidade.

@@ -48,7 +48,6 @@ function ProductDescription({ product }: { product: Product }) {
 
 export function ProductCard({ product, onCustomize }: ProductCardProps) {
   const unavailable = product.availability === "unavailable";
-  const isCoca = product.id === "coca-cola-zero-200ml";
   const hasOptions = Boolean(product.customization?.groups.length);
 
   return (
@@ -59,7 +58,6 @@ export function ProductCard({ product, onCustomize }: ProductCardProps) {
           alt={product.imageAlt}
           fill
           sizes="(max-width: 600px) 47vw, (max-width: 1100px) 31vw, 24vw"
-          className={isCoca ? "contain-photo" : undefined}
         />
         {unavailable && (
           <div className="product-unavailable"><span>Indisponível no momento</span></div>

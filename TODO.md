@@ -23,7 +23,7 @@
 
 ## 4. Carrinho e conclusão por WhatsApp
 - Carrinho funcional: adicionar/remover, aumentar/diminuir quantidade, ver grupos/opções e observação por linha, subtotal por produto, subtotal geral, taxa de entrega (se configurada), total e continuar escolhendo; drawer lateral no desktop e experiência mobile; persistir seleções e observações em armazenamento local após refresh; calcular corretamente preço-base, adicionais e quantidade. Linhas só se mesclam quando produto, opções e observação forem iguais.
-- WhatsApp oficial +55 35 99865-3759, link `https://wa.me/5535998653759`. Gerar mensagem iniciada por “Olá! Gostaria de fazer um pedido na Manga & Frescor!” e “MEU PEDIDO:”, listando produto, quantidade, valor unitário, grupo e opções escolhidas com respectivos adicionais, observação individual (se houver) e subtotal por produto, subtotal geral, taxa de entrega se aplicável e total final; abrir conversa com texto preenchido.
+- WhatsApp oficial +55 35 99781-2984, link `https://wa.me/5535997812984`. Gerar mensagem iniciada por “Olá! Gostaria de fazer um pedido na Manga & Frescor!” e “MEU PEDIDO:”, listando produto, quantidade, valor unitário, grupo e opções escolhidas com respectivos adicionais, observação individual (se houver) e subtotal por produto, subtotal geral, taxa de entrega se aplicável e total final; abrir conversa com texto preenchido.
 - Não simular pagamento nem confirmação automática; pedido será confirmado somente por atendimento humano. Taxa de entrega e descontos configuráveis sem valor inventado.
 
 ## 5. Contato, performance, SEO e entrega
@@ -115,7 +115,7 @@
 
 ## 10. Rodapé premium com endereço informado
 - Reestruturar o rodapé para fechar a página com marca, canais oficiais, hierarquia e contraste profissionais; manter o logo existente e as cores aprovadas. Exibir o endereço exatamente como informado: “Rua Gabriel Moura Leite, 376B, Centro”, junto da localidade existente “Alfenas, MG”, e oferecer link “Como chegar” para busca no Google Maps.
-- Manter WhatsApp `+55 35 99865-3759`, Instagram `@mangaefrescor.oficial` e a informação de que pedidos são confirmados pelo atendimento humano. Não inventar CEP, horário de funcionamento ou outros dados. Fazer a estrutura responsiva, acessível, sem overflow e sem alterar produtos, carrinho ou fotos do PDF.
+- Manter WhatsApp `+55 35 99781-2984`, Instagram `@mangaefrescor.oficial` e a informação de que pedidos são confirmados pelo atendimento humano. Não inventar CEP, horário de funcionamento ou outros dados. Fazer a estrutura responsiva, acessível, sem overflow e sem alterar produtos, carrinho ou fotos do PDF.
 
 **Situação: concluído e validado.** `pnpm typecheck` e `pnpm build` passaram; `/` e `/health/` responderam 200; o endereço literal e o link do mapa estão no HTML inicial; as capturas em desktop e mobile foram revisadas.
 

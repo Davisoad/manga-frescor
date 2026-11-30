@@ -4,6 +4,7 @@ import { readBoundedJsonBody, RequestBodyError } from "@/lib/reviews/request-jso
 import { hasAdminActionHeader, isAdminAuthenticated } from "@/lib/reviews/security";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 const noStore = { "Cache-Control": "no-store" };
 
 interface ReviewRouteContext {

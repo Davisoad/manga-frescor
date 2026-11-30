@@ -30,9 +30,9 @@ Os assets locais são servidos pelo próprio Next.js e a otimização de imagens
 
 Um POST chunked de 8.193 bytes foi rejeitado com `413` antes da validação/persistência da avaliação. O manifesto `/manus-routes.json` e `/health/` responderam `200`. Uma consulta sem cookie a `/api/admin/session` retornou `authenticated:false`; ela confirmou a conexão TLS e a inicialização idempotente do schema, sem listar avaliações. Não usei a senha administrativa, não criei avaliação fictícia e não acessei o endpoint que lista registros.
 
-## Limitações a resolver antes de tráfego alto
+## Controles externos pendentes
 
-O rate limiter é em memória, global por ação e por processo; ele não distingue visitantes. Assim, um agente pode consumir o limite compartilhado e afetar pessoas legítimas, e instâncias diferentes mantêm contadores separados. Não confio em `X-Forwarded-For` ou `X-Real-IP` porque o contrato do proxy atual não permite verificar a origem desses valores. Para tráfego alto, configure proteção de borda/WAF com origem autenticada ou avalie um desafio anti-automação opcional, sem exigir conta dos clientes.
+O rate limiter da aplicação é em memória por processo e não distingue visitantes; instâncias serverless mantêm contadores separados. Não confio em `X-Forwarded-For` ou `X-Real-IP` porque o contrato do proxy atual não permite verificar a origem desses valores. Nenhum armazenamento novo foi adicionado. Antes do tráfego de produção na Vercel, configure e publique uma regra de Firewall para `Request Path` igual a `/api/admin/session` E `Method` igual a `POST`, com limite inicial de 8 requisições por 10 minutos, chaves `IP` e `JA4 Digest` e resposta `429`. Os contadores do Firewall são por região, portanto não são globais entre regiões; essa regra é uma proteção de borda complementar ao limite local. A configuração na conta Vercel ainda precisa ser aplicada e validada.
 
 A CSP ainda não restringe quem pode incorporar o site. Depois de definir o domínio de produção e as origens confiáveis do Preview, estabeleça uma diretiva `frame-ancestors` compatível com o ambiente publicado. A validação completa do ciclo de avaliação — envio por uma pessoa real, aprovação pela proprietária e aparição pública — permanece pendente; nenhum dado de teste foi gravado no banco compartilhado.
 
