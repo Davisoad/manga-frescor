@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { ReviewModerationPanel } from "@/components/reviews/ReviewModerationPanel";
 
 export const metadata: Metadata = {
@@ -6,7 +7,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, noarchive: true },
 };
 
-export default function ReviewModerationPage() {
+// A CSP usa nonce por requisição, então a página precisa ser renderizada a cada acesso.
+export default async function ReviewModerationPage() {
+  await connection();
   return (
     <main className="moderation-page">
       <div className="container moderation-container">

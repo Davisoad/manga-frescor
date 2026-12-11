@@ -12,6 +12,8 @@ import { ReviewsSection } from "@/components/reviews/ReviewsSection";
 import { ProductDialog } from "@/components/products/ProductDialog";
 import { SETTINGS } from "@/data/settings";
 import { useCart } from "@/hooks/useCart";
+import { usePresence } from "@/hooks/usePresence";
+import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { getCartSummary } from "@/lib/pricing";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -25,6 +27,9 @@ export function Storefront({ categories, products }: StorefrontProps) {
   const [cartOpen, setCartOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [toastMessage, setToastMessage] = useState("");
+  const dialog = usePresence(activeProduct, 260);
+  const toast = usePresence(toastMessage || null, 240);
+  useRevealOnScroll();
 
   const summary = useMemo(
     () => getCartSummary(cart.items, products, SETTINGS.deliveryFeeCents, SETTINGS.discountCents),
@@ -68,13 +73,14 @@ export function Storefront({ categories, products }: StorefrontProps) {
 
       <button className="floating-cart" type="button" onClick={openCart} aria-label={`Abrir carrinho com ${cart.itemCount} itens`}>
         <ShoppingBag size={17} />
-        Carrinho · {cart.itemCount}
+        Carrinho · <span className="count-bump" key={cart.itemCount}>{cart.itemCount}</span>
       </button>
 
-      {activeProduct && (
+      {dialog.item && (
         <ProductDialog
-          key={activeProduct.id}
-          product={activeProduct}
+          key={dialog.item.id}
+          product={dialog.item}
+          leaving={dialog.leaving}
           onClose={closeProduct}
           onAdd={handleAdd}
         />
@@ -88,9 +94,9 @@ export function Storefront({ categories, products }: StorefrontProps) {
         onChangeQuantity={cart.changeQuantity}
         onRemove={cart.removeLine}
       />
-      {toastMessage && (
-        <div className="toast-message" role="status" aria-live="polite">
-          <span>{toastMessage}</span>
+      {toast.item && (
+        <div className={`toast-message${toast.leaving ? " is-leaving" : ""}`} role="status" aria-live="polite">
+          <span>{toast.item}</span>
           <button type="button" onClick={() => { setToastMessage(""); openCart(); }}>Ver pedido</button>
         </div>
       )}

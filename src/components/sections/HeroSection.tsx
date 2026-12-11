@@ -1,11 +1,17 @@
 import Image from "next/image";
 import { ArrowDown, Leaf, MessageCircle } from "lucide-react";
+import type { ReactNode } from "react";
 import { SETTINGS } from "@/data/settings";
 
 interface HeroSectionProps {
   productCount: number;
   cartItemCount: number;
   onOpenCart: () => void;
+}
+
+/** Cada palavra sobe de dentro de uma máscara; o índice define a ordem. */
+function Word({ index, children }: { index: number; children: ReactNode }) {
+  return <span className="hero-word" data-i={index}><span>{children}</span></span>;
 }
 
 const openingMessage = encodeURIComponent("Olá! Gostaria de fazer um pedido na Manga & Frescor!");
@@ -17,7 +23,8 @@ export function HeroSection({ productCount, cartItemCount, onOpenCart }: HeroSec
         <div className="hero-copy">
           <p className="eyebrow">Cardápio digital · {SETTINGS.serviceArea}</p>
           <h1 className="display-type hero-title" id="hero-title">
-            Seu dia merece mais <em>sabor e frescor.</em>
+            <Word index={0}>Seu</Word> <Word index={1}>dia</Word> <Word index={2}>merece</Word> <Word index={3}>mais</Word>{" "}
+            <em><Word index={4}>sabor</Word> <Word index={5}>e</Word> <Word index={6}>frescor.</Word></em>
           </h1>
           <p className="hero-description">
             Saladas fresquinhas, sucos naturais, açaí e combinações deliciosas para deixar sua rotina mais leve e saborosa.
@@ -52,7 +59,6 @@ export function HeroSection({ productCount, cartItemCount, onOpenCart }: HeroSec
           role="img"
           aria-label="Fotografias do mockup de cardápio fornecido no PDF: salada, suco verde e açaí"
         >
-          <div className="hero-sprig" aria-hidden="true" />
           <div className="hero-image-frame">
             <Image
               className="hero-photo hero-photo-salad"
@@ -81,7 +87,6 @@ export function HeroSection({ productCount, cartItemCount, onOpenCart }: HeroSec
               sizes="(max-width: 820px) 37vw, 21vw"
             />
           </div>
-          <div className="hero-leaf-mark" aria-hidden="true"><Leaf size={27} strokeWidth={1.5} /></div>
           <div className="hero-stamp" aria-hidden="true">
             <strong>Mais sabor<br />no seu dia</strong>
             <span>Manga & Frescor</span>

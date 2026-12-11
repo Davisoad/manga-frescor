@@ -51,7 +51,7 @@ export function ProductCard({ product, onCustomize }: ProductCardProps) {
   const hasOptions = Boolean(product.customization?.groups.length);
 
   return (
-    <article className="product-card" data-product-id={product.id}>
+    <article className="product-card" data-product-id={product.id} data-reveal>
       <div className="product-visual">
         <Image
           src={product.image}

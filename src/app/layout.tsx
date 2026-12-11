@@ -72,8 +72,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
-      <body className={`${allura.variable} ${montserrat.variable} ${playfairDisplay.variable}`}>{children}</body>
+    <html lang="pt-BR" className={`${allura.variable} ${montserrat.variable} ${playfairDisplay.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

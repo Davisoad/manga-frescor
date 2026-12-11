@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Leaf, Search } from "lucide-react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import type { Category, CategoryId, Product } from "@/types/catalog";
 import { ProductCard } from "@/components/products/ProductCard";
 
@@ -18,6 +18,30 @@ interface CatalogSectionProps {
 export function CatalogSection({ categories, products, onCustomize }: CatalogSectionProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryId | "all">("all");
   const [query, setQuery] = useState("");
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+
+  // A pílula verde desliza até a categoria escolhida.
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current;
+    const indicator = indicatorRef.current;
+    if (!scroller || !indicator) return;
+    const place = () => {
+      const active = scroller.querySelector<HTMLElement>(".category-pill.is-active");
+      if (!active) return;
+      indicator.style.width = `${active.offsetWidth}px`;
+      indicator.style.height = `${active.offsetHeight}px`;
+      indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    };
+    place();
+    const frame = window.requestAnimationFrame(() => { scroller.dataset.indicator = "ready"; });
+    const resize = new ResizeObserver(place);
+    scroller.querySelectorAll(".category-pill").forEach((pill) => resize.observe(pill));
+    return () => {
+      window.cancelAnimationFrame(frame);
+      resize.disconnect();
+    };
+  }, [activeCategory]);
 
   const normalizedQuery = normalizeSearch(query.trim());
   const filteredProducts = useMemo(() => products.filter((product) => {
@@ -52,11 +76,11 @@ export function CatalogSection({ categories, products, onCustomize }: CatalogSec
             <h2 className="display-type catalog-title" id="catalog-title">Cardápio</h2>
             <p className="catalog-subtitle">Encontre seus favoritos por categoria e adicione ao pedido.</p>
           </div>
-          <span className="catalog-heading-mark" aria-hidden="true"><Leaf size={31} strokeWidth={1.35} /></span>
         </div>
 
         <div className="catalog-tools">
-          <div className="category-scroller" id="categorias" role="group" aria-label="Filtrar por categoria">
+          <div className="category-scroller" id="categorias" role="group" aria-label="Filtrar por categoria" ref={scrollerRef}>
+            <span className="category-indicator" ref={indicatorRef} aria-hidden="true" />
             <button
               type="button"
               className={`category-pill${activeCategory === "all" ? " is-active" : ""}`}
@@ -105,7 +129,7 @@ export function CatalogSection({ categories, products, onCustomize }: CatalogSec
             if (categoryProducts.length === 0) return null;
             return (
               <section className="category-group" id={`category-${category.id}`} key={category.id} aria-labelledby={`heading-${category.id}`}>
-                <div className="category-heading">
+                <div className="category-heading" data-reveal>
                   <span className="category-index">{String(categories.findIndex((item) => item.id === category.id) + 1).padStart(2, "0")}</span>
                   <h3 className="category-title" id={`heading-${category.id}`}>{category.label}</h3>
                   <span className="category-rule" aria-hidden="true" />

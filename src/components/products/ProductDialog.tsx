@@ -12,6 +12,8 @@ interface ProductDialogProps {
   product: Product;
   onClose: () => void;
   onAdd: (product: Product, addOns: SelectedAddOn[], note: string) => void;
+  /** Fechando: toca a animação de saída antes de desmontar. */
+  leaving?: boolean;
 }
 
 type ChoiceState = Record<string, string[]>;
@@ -42,11 +44,11 @@ function getSelectionHint(group: CustomizationGroup): string {
   return "Escolha quantas opções desejar";
 }
 
-export function ProductDialog({ product, onClose, onAdd }: ProductDialogProps) {
+export function ProductDialog({ product, onClose, onAdd, leaving = false }: ProductDialogProps) {
   const groups = product.customization?.groups ?? [];
   const [choices, setChoices] = useState<ChoiceState>({});
   const [note, setNote] = useState("");
-  const dialogRef = useAccessibleDialog<HTMLDivElement>(true, onClose);
+  const dialogRef = useAccessibleDialog<HTMLDivElement>(!leaving, onClose);
 
   const missingRequired = groups.some((group) =>
     (choices[group.id]?.length ?? 0) < getGroupMinimum(group),
@@ -82,7 +84,7 @@ export function ProductDialog({ product, onClose, onAdd }: ProductDialogProps) {
   };
 
   return (
-    <div className="modal-backdrop" onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}>
+    <div className={`modal-backdrop${leaving ? " is-leaving" : ""}`} onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}>
       <div
         ref={dialogRef}
         className="product-dialog"

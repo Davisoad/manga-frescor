@@ -97,7 +97,7 @@ export function ReviewsSection() {
     <section className="reviews-section" id="avaliacoes" aria-labelledby="reviews-title">
       <div className="container">
         <div className="reviews-layout">
-          <div className="reviews-intro">
+          <div className="reviews-intro" data-reveal>
             <span className="eyebrow">A experiência de quem escolhe</span>
             <h2 className="display-type" id="reviews-title">O frescor também se <em>conta.</em></h2>
             <p>Sua opinião ajuda outras pessoas a escolher e ajuda a gente a seguir evoluindo. As avaliações são revisadas antes de aparecer no site.</p>
@@ -118,7 +118,7 @@ export function ReviewsSection() {
             )}
           </div>
 
-          <div className="reviews-content">
+          <div className="reviews-content" data-reveal>
             <div className="reviews-list-heading">
               <div>
                 <span className="eyebrow">Opiniões publicadas</span>

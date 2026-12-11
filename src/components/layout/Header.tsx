@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowRight, ShoppingBag, X, Menu } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface HeaderProps {
   itemCount: number;
@@ -10,18 +10,24 @@ interface HeaderProps {
 }
 
 const links = [
-  { href: "#inicio", label: "Início" },
   { href: "#cardapio", label: "Cardápio" },
-  { href: "#categorias", label: "Categorias" },
   { href: "#avaliacoes", label: "Avaliações" },
   { href: "#contato", label: "Contato" },
 ];
 
 export function Header({ itemCount, onOpenCart }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container header-inner">
         <a className="brand-link" href="#inicio" aria-label="Manga & Frescor — início">
           <Image src="/brand/logo.svg" alt="Manga & Frescor" width={480} height={132} priority />
@@ -35,7 +41,7 @@ export function Header({ itemCount, onOpenCart }: HeaderProps) {
           <button className="cart-trigger" type="button" onClick={onOpenCart} aria-label={`Abrir carrinho, ${itemCount} itens`}>
             <ShoppingBag size={17} strokeWidth={1.8} />
             <span className="cart-trigger-label">Carrinho</span>
-            <span className="cart-count" aria-live="polite">{itemCount}</span>
+            <span className="cart-count" key={itemCount} aria-live="polite">{itemCount}</span>
           </button>
           <button className="header-order" type="button" onClick={onOpenCart}>
             Pedir agora <ArrowRight size={15} />

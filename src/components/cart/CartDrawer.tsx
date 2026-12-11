@@ -5,6 +5,7 @@ import { getAddOnPriceLabel } from "@/lib/addOnLabels";
 import type { CartSummary } from "@/lib/pricing";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
+import { usePresence } from "@/hooks/usePresence";
 
 interface CartDrawerProps {
   open: boolean;
@@ -18,12 +19,13 @@ interface CartDrawerProps {
 
 export function CartDrawer({ open, summary, checkoutUrl, onClose, onContinue, onChangeQuantity, onRemove }: CartDrawerProps) {
   const dialogRef = useAccessibleDialog<HTMLElement>(open, onClose);
-  if (!open) return null;
+  const presence = usePresence(open ? true : null, 320);
+  if (!presence.item) return null;
 
   const hasItems = summary.lines.length > 0;
 
   return (
-    <div className="cart-backdrop" onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}>
+    <div className={`cart-backdrop${presence.leaving ? " is-leaving" : ""}`} onMouseDown={(event) => { if (event.currentTarget === event.target) onClose(); }}>
       <aside
         ref={dialogRef}
         className="cart-drawer"
